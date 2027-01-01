@@ -23,7 +23,7 @@ relatedTo:
   - https://w3id.org/lmodel/slsa/knowledge/references/openssf-supply-chain
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:13:28Z"
+  at: "2027-01-01T13:49:48Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -102,7 +102,7 @@ Together, the modules hold 42 classes, 9 enums, 4 types and 6 subsets. The in-to
 
 ## Names and enums
 
-`docs/about.md` says that element names carry a prefix (`SlsaStatement`, `SlsaPackage`, and `InTotoStatement` in the in-toto layer) so that they can be imported beside other vocabularies. It says that slots are snake_case, and that permissible values keep the strings SLSA defines, such as `SLSA_BUILD_LEVEL_3`. The in-toto layer's elements live under `in_toto_linkml:` (`https://w3id.org/lmodel/in-toto/`), except `media_type` and `algorithm`, which take the IRIs LOKF gives them. Every other element lives under `slsa:`.[^docs-about.md] `.linkmllint.yaml` makes UPPER_CASE permissible values the lint rule, because the SLSA-defined values are the strings that appear in attestations and policies.
+`docs/about.md` says that element names carry a prefix (`SlsaStatement`, `SlsaPackage`, and `InTotoStatement` in the in-toto layer) so that they can be imported beside other vocabularies. It says that slots are snake_case, and that permissible values keep the strings SLSA defines, such as `SLSA_BUILD_LEVEL_3`. A field whose name differs from its key in the attestation's JSON lists that key as an alias, such as `buildType` on `build_type`. The in-toto layer's elements live under `in_toto_linkml:` (`https://w3id.org/lmodel/in-toto/`), except `media_type` and `algorithm`, which take the IRIs LOKF gives them. Every other element lives under `slsa:`.[^docs-about.md] `.linkmllint.yaml` makes UPPER_CASE permissible values the lint rule, because the SLSA-defined values are the strings that appear in attestations and policies.
 
 `SlsaBuildLevel`, `SlsaSourceLevel`, `SlsaDependencyLevel` and `SlsaBuildEnvironmentLevel` name each track's [levels](../glossary/slsa-level.md). `SlsaResult` lists the verification results SLSA defines, and `SlsaVerificationResult` says whether a verification passed. A VSA's verified levels take the `slsa_result_value` type, which admits SLSA's results and an issuer's own. `SlsaReviewType` names the forms of review that may approve a revision. `SlsaAdoptionChallenge` and `SlsaAdoptionStrategy` encode the [adoption study](../references/slsa-adoption-study.md)'s themes.
 

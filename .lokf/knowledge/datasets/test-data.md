@@ -28,7 +28,7 @@ dependsOn:
   - https://w3id.org/lmodel/slsa/knowledge/datasets/slsa-linkml-schema
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T23:13:40Z"
+  at: "2027-01-01T13:49:48Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -53,7 +53,7 @@ verified:
   - a `SlsaVerificationSummary` with an unknown result, a policy with no URI, or a verifier id whose host is in uppercase.
 - `problem/` holds data the current schema does not handle correctly yet, split into `valid/` and `invalid/`. Both are empty today.
 
-`tests/test_data.py` loads every file in `valid/` with the generated dataclass model. `tests/test_schema_rules.py` checks rules the schema states in two places: the digest set's named algorithms against its at-least-one rule and its reserved names, and the `slsa_result_value` pattern against `SlsaResult`. `just test` also runs `linkml-run-examples` over `valid/` and `invalid/`, writing its output to the git-ignored `examples/output/`.
+`tests/test_data.py` loads every file in `valid/` with the generated dataclass model. `tests/test_schema_rules.py` checks rules the schema states in two places: the digest set's named algorithms against its at-least-one rule and its reserved names, and the `slsa_result_value` pattern against `SlsaResult`. It also checks that every mapping expands to a term it recognises, from SPDX 3.0.1, DOAP or W3C PROV-O, or to a predicate type the specification copy names; that `PASSED` and `FAILED` mean W3C EARL 1.0's outcomes of the same names in both enums that hold them; and that the aliases on the build provenance's and the Verification Summary Attestation's classes are keys the specification copy's `provenance.cue` and `verification_summary.md` use. `just test` also runs `linkml-run-examples` over `valid/` and `invalid/`, writing its output to the git-ignored `examples/output/`.
 
 [^data-readme.md]: tests/data/README.md, the naming rule and the list of subfolders
 [^data]: tests/data/, the YAML files in `valid/`, `invalid/` and `problem/`

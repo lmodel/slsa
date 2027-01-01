@@ -30,7 +30,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-21T22:14:46Z"
+    at: "2027-01-01T13:49:48Z"
 ---
 
 # Regenerate and test the schema

@@ -1,5 +1,13 @@
 # Change Log
 
+## 2027-01-01
+
+* **Changed**: the generated artifacts add `project/linkml/` and `project/rdf/`, from the `gen-merged-schema` and `gen-rdf` recipes `project.justfile` added in 0.11.0.
+* **Changed**: the schema concept says that a field whose name differs from its attestation JSON key lists that key as an alias, as `docs/about.md` has since ae31b84.
+* **Changed**: the upstream watch closes its issue once the check passes again, and tolerates one unanswered week before failing, as `upstream-watch.yaml` has since baf398b.
+* **Changed**: the test data concept names the other four checks of `tests/test_schema_rules.py`: the mapped terms, the EARL meanings, and the provenance's and VSA's aliases.
+* **Changed**: the source map's exclusions now name `codeql.yml`, `scorecard.yml` and the release tooling's npm lockfile in `.release/`, added since the map was last swept; its generated-artefacts row adds the `gen-merged-schema` and `gen-rdf` recipes.
+
 ## 2026-11-15
 
 * **Changed**: The concepts that state the project's Python floor or its test matrix say 3.11, since the project no longer supports Python 3.10.
