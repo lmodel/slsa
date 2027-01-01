@@ -33,7 +33,7 @@ sources:
   - resource: CONTRIBUTING.md
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:01:34Z"
+  at: "2027-01-01T13:49:48Z"
 status: draft
 ---
 
@@ -49,7 +49,7 @@ Each concept derived from a file or folder of this repository names it by its pa
 | `src/slsa/schema/slsa.yaml`, the seven `src/slsa/schema/slsa_*.yaml` modules, the vendored `src/slsa/schema/in_toto/in_toto_core.yaml`, `src/slsa/schema/README.md`, `.linkmllint.yaml`, the Validating data section of `docs/index.md` | `datasets/slsa-linkml-schema`, `explanations/schema-subsets`, the level enums in `glossary/slsa-level` | load `slsa.yaml` with SchemaView and recount classes, enums, types and subsets per module; re-read the header's `version`, `source`, `see_also` and comments, and the subset descriptions in `slsa_core.yaml` |
 | `src/slsa/schema/spec/` | `datasets/slsa-spec-copy`, the two `glossary/` terms | re-read `index.md`'s version line; re-list the pages; re-read `about.md`, `tracks.md`, `build-track-basics.md`, `source-requirements.md`, `dependency-track.md` and `build-env-track-basics.md` |
 | `docs/Secure_Software_Factory_Whitepaper.pdf` | `references/secure-software-factory` | confirm the file is still there |
-| `justfile`, `project.justfile`, `.linkml/generators.yaml`, `project/`, `src/slsa/datamodel/`, `docs/schema/` | `datasets/generated-artefacts`, `playbooks/regenerate-and-test` | re-read the `gen-project`, `gen-python`, `gen-doc`, `gen-merged`, `lokf-adapt`, `lokf-adapt-check` and `test` recipe chains; re-list `project/*/`; re-read the `excludes` in `.linkml/generators.yaml` |
+| `justfile`, `project.justfile`, `.linkml/generators.yaml`, `project/`, `src/slsa/datamodel/`, `docs/schema/` | `datasets/generated-artefacts`, `playbooks/regenerate-and-test` | re-read the `gen-project`, `gen-python`, `gen-doc`, `gen-merged`, `gen-merged-schema`, `gen-rdf`, `lokf-adapt`, `lokf-adapt-check` and `test` recipe chains; re-list `project/*/`; re-read the `excludes` in `.linkml/generators.yaml` |
 | `project.justfile`, the README's Knowledge Trust Ladder (KTL) and Mappings sections | the domain-schema and mappings sections of `datasets/slsa-linkml-schema` | re-read the `--root` classes, the known-types list, the `LOKF_CMD` note, the renamed and kept keys, and whether the schema declares mappings |
 | the comment on the adapted schema copy check in `.github/workflows/main.yaml`, the Compare with the last released bundle and Pack the domain schema steps of `.github/workflows/knowledge-release.yaml` | the release's schema asset in `datasets/generated-artefacts` | re-read the asset's name, its checksum file, what the comparison reads and which releases get it |
 | `tests/data/`, `tests/test_data.py`, `tests/test_schema_rules.py` | `datasets/test-data` | re-list and count the files in `tests/data/valid/` and `tests/data/invalid/`; re-read the naming rule and the two tests |
@@ -72,7 +72,7 @@ These are not knowledge sources, and are left out on purpose:
 - `docs/templates-linkml/` and `docs/js/` (site theming);
 - `examples/README.md`, `src/README.md` and `tests/data/README.md` beyond the naming rule (short pages from the project template);
 - `CODE_OF_CONDUCT.md`, `AI_COVENANT.md`, `SECURITY.md`, `CHANGELOG.md`, the rest of `CONTRIBUTING.md` and the issue and pull request templates (governance text);
-- `uv.lock`, `.gitignore`, `.pre-commit-config.yaml`, `.yamllint.yaml`, `.editorconfig`, `config.public.mk`, `.github/dependabot.yml`, `.github/workflows/lint-and-docs.yaml`, `.markdownlint-cli2.jsonc`, `lychee.toml` and `.github/scripts/report-issue.sh` (tooling);
+- `uv.lock`, `.gitignore`, `.pre-commit-config.yaml`, `.yamllint.yaml`, `.editorconfig`, `config.public.mk`, `.github/dependabot.yml`, `.github/workflows/lint-and-docs.yaml`, `.github/workflows/codeql.yml`, `.github/workflows/scorecard.yml`, `.markdownlint-cli2.jsonc`, `lychee.toml`, `.github/scripts/report-issue.sh`, `.release/package.json` and `.release/package-lock.json` (tooling);
 - `src/slsa/__init__.py`, `src/slsa/_version.py` and `tests/__init__.py` (package and test plumbing);
 - `llms.txt` (the pointer that sends agents to this bundle);
 - the `.lokf/` sidecar itself, including the `knowledge_bundle` link, `.github/workflows/knowledge-*.yaml` beyond `knowledge-website.yaml` and the comparison and domain-schema steps of `knowledge-release.yaml`, and `.github/PULL_REQUEST_TEMPLATE/knowledge-sync.md`.

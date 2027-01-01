@@ -22,7 +22,7 @@ author:
     name: SLSA project (OpenSSF)
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-27T12:57:54Z"
+    at: "2027-01-01T13:49:48Z"
 ---
 
 # SLSA specification

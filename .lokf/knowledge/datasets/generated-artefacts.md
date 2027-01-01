@@ -9,7 +9,7 @@ sources:
   - resource: justfile
     title: the gen-project, gen-python and gen-doc recipes
   - resource: project.justfile
-    title: the gen-merged and lokf-adapt recipes
+    title: the gen-merged, gen-merged-schema, gen-rdf and lokf-adapt recipes
   - resource: .linkml/generators.yaml
     title: the gen-project generator settings
   - resource: src/slsa/datamodel/
@@ -26,7 +26,7 @@ derivedFrom:
   - https://w3id.org/lmodel/slsa/knowledge/datasets/slsa-linkml-schema
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:13:28Z"
+  at: "2027-01-01T13:49:48Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -40,6 +40,7 @@ references:
 The recipes in `justfile` and `project.justfile` generate these from `src/slsa/schema/slsa.yaml` and the modules it imports:
 
 - **`project/`**, by `just gen-project`: Excel, GraphQL, Java, JSON-LD, JSON Schema, OWL, prefix map, Protobuf, SHACL, ShEx, SQL schema and TypeScript. `.linkml/generators.yaml`, which `config.public.mk` names, sets the generator options and excludes the Markdown generator.
+- **`project/linkml/slsa.merged.linkml.yaml`** and **`project/rdf/slsa.ttl`**, by `just gen-merged-schema` and `just gen-rdf`: artifacts `gen-project` does not write, the merged schema with every import folded in, as LinkML YAML and as RDF Turtle, since LinkML's own RDF generator is switched off in `gen-project`.
 - **`src/slsa/datamodel/slsa.py` and `slsa_pydantic.py`**, by `just gen-project` or `just gen-python`: the dataclass and Pydantic models.
 - **`docs/schema/slsa.yaml`**, by `just gen-doc` through its `_gen-yaml` step: the schema written by `gen-yaml`. `project.justfile` says that it holds the modules' elements folded in but keeps the `imports:` list, so a tool that loads it looks for the modules beside it.
 - **`docs/schema/slsa_merged.yaml`**, by `just gen-merged`, run after `gen-doc`: the same schema with no imports, written by `gen-linkml --mergeimports`, for vendoring or loading offline.

@@ -9,7 +9,7 @@ derivedFrom:
   - https://w3id.org/lmodel/slsa/knowledge/references/slsa-specification
 generated:
   by: process:ktl-librarian
-  at: "2026-10-23T22:22:59Z"
+  at: "2027-01-01T13:49:48Z"
 status: draft
 sources:
   - resource: https://github.com/slsa-framework/slsa/tree/v1.2/docs/spec/draft
@@ -41,4 +41,4 @@ The [SLSA specification](../references/slsa-specification.md) page gives the lic
 
 ## Upstream watch
 
-`.github/workflows/upstream-watch.yaml` runs `scripts/check_upstream_release.py` every Monday at 07:00 UTC, and by hand. The script compares every copied file with its blob in the pinned tree, `PINNED_TAG = "v1.2"`, by git object hash, and checks whether the SLSA repository has tagged a newer version. It fails on a newer version or on a difference it does not list as known. Its `KNOWN_DIFFERENCES` list is empty, because the copy is exact. A failure opens an issue, or comments on the one already open.
+`.github/workflows/upstream-watch.yaml` runs `scripts/check_upstream_release.py` every Monday at 07:00 UTC, and by hand. The script compares every copied file with its blob in the pinned tree, `PINNED_TAG = "v1.2"`, by git object hash, and checks whether the SLSA repository has tagged a newer version. It fails on a newer version or on a difference it does not list as known. Its `KNOWN_DIFFERENCES` list is empty, because the copy is exact. A failure opens an issue, or comments on the one already open; a run that passes closes it, and a source that does not answer fails the run only when it did not answer the week before either.

@@ -13,7 +13,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-30T23:20:11Z"
+    at: "2027-01-01T13:49:48Z"
 sources:
   - resource: docs/about.md
     title: the Beyond the specification section
